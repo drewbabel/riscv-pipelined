@@ -28,6 +28,32 @@ Cycle counts come from `mcycle` read around the timed region in `boardsupport.c`
 
 The speedup is single-cycle cycles divided by pipelined cycles, so a value above 1 means the pipelined core needed fewer cycles. The geometric mean across the suite is 0.78.
 
+## On-board cycle counts
+
+All 19 benchmarks run at `-O2` with `GLOBAL_SCALE_FACTOR=1` and are measured on hardware as `mcycle` deltas.
+
+| Benchmark | Cached gshare RV32IM | Uncached gshare RV32IM | Uncached no-gshare RV32IM | Uncached RV32I soft multiply and divide | Single-cycle RV32I |
+|---|---|---|---|---|---|
+| `aha-mont64` | 10,258,826 | 78,730,314 | 83,355,528 | 221,046,469 | 207,143,924 |
+| `crc32` | 8,012,280 | 72,498,321 | 80,544,520 | 110,029,611 | 99,760,902 |
+| `depthconv` | 8,513,162 | 75,198,703 | 79,898,104 | 1,021,229,835 | 900,547,379 |
+| `edn` | 8,423,838 | 75,585,827 | 80,159,308 | 1,341,938,137 | 1,115,544,551 |
+| `huffbench` | 5,159,358 | 54,559,722 | 59,494,658 | 59,496,508 | 45,988,144 |
+| `matmult-int` | 7,781,577 | 80,600,000 | 87,183,004 | 506,032,854 | 412,929,351 |
+| `md5sum` | 6,449,313 | 60,814,300 | 65,886,232 | 65,983,985 | 56,144,284 |
+| `nettle-aes` | 9,730,331 | 86,808,341 | 87,267,601 | 93,332,058 | 84,163,880 |
+| `nettle-sha256` | 10,355,661 | 93,990,069 | 96,173,515 | 96,277,883 | 88,583,284 |
+| `nsichneu` | 12,581,532 | 76,277,828 | 76,353,859 | 76,353,875 | 56,980,471 |
+| `picojpeg` | 6,538,247 | 63,179,860 | 66,933,880 | 75,602,611 | 62,799,090 |
+| `qrduino` | 6,272,395 | 60,868,620 | 63,034,818 | 103,923,520 | 87,864,743 |
+| `sglib-combined` | 6,178,982 | 66,998,523 | 70,783,267 | 74,201,314 | 57,397,381 |
+| `slre` | 6,527,291 | 65,369,969 | 68,072,394 | 68,072,134 | 55,281,350 |
+| `statemate` | 6,540,365 | 73,575,144 | 78,239,465 | 78,239,030 | 52,276,838 |
+| `tarfind` | 4,886,240 | 45,420,756 | 53,449,260 | 128,277,373 | 101,686,821 |
+| `ud` | 7,215,169 | 57,460,757 | 60,542,764 | 138,035,289 | 114,391,180 |
+| `wikisort` | 7,366,814 | 63,944,281 | 68,970,356 | 163,844,649 | 132,099,720 |
+| `xgboost` | 10,952,199 | 82,412,354 | 85,126,304 | 85,124,825 | 71,258,320 |
+
 ## Method
 
 ```

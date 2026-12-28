@@ -4,6 +4,7 @@ env:
   OSS_CAD_SUITE: '2026-07-24'
   SV2V: 'v0.0.13'
   RISCV_FORMAL_SHA: '2bd7410'
+  SPIKE_SHA: '5a760667bf0d0ab893173b9eeff9c109c8d7dd9a'
 
 on:
   push:
@@ -208,11 +209,12 @@ jobs:
         uses: actions/cache@v6
         with:
           path: /opt/spike
-          key: spike-riscv-isa-sim-v1
+          key: spike-${{ env.SPIKE_SHA }}
       - name: Build Spike
         if: steps.spike-cache.outputs.cache-hit != 'true'
         run: |
-          git clone --depth 1 https://github.com/riscv-software-src/riscv-isa-sim.git
+          git clone https://github.com/riscv-software-src/riscv-isa-sim.git
+          git -C riscv-isa-sim checkout "$SPIKE_SHA"
           cd riscv-isa-sim && mkdir build && cd build
           ../configure --prefix=/opt/spike
           make -j"$(nproc)"
